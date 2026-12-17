@@ -1,7 +1,7 @@
 import Target
 
 /-!
-# Proof of Marcus's Conjecture (DD09)
+Proof of Marcus's Conjecture (DD09)
 
 For every integer `n ≥ 2`, let `M(n)` be the least positive integer with `n` positive divisors,
 and let `a(n) = gcd {d - 1 | d ∣ n}`. We prove that `M(n)` is an `a(n)`-th power of an integer
@@ -11,7 +11,6 @@ The upper bound `e ≤ a(n)` (in fact `e ∣ a(n)`) is proved by contradiction u
 3-prime local optimality exchanges on `M(n)` together with Bertrand's postulate.
 -/
 
-namespace MarcusDD09
 
 /-- The `i`-th prime (0-indexed: `p 0 = 2, p 1 = 3, ...`). -/
 private noncomputable def p (i : ℕ) : ℕ := Nat.nth Nat.Prime i
@@ -945,7 +944,6 @@ private lemma prime_dvd_sub_one {m n b e : ℕ}
                 Nat.pow_le_pow_left (p_ge_two i) _
         omega
 
-end MarcusDD09
 
 theorem wishpool_solution : wishpool_target_prop := by
   intro n hn
@@ -1021,7 +1019,7 @@ theorem wishpool_solution : wishpool_target_prop := by
       intro d hd
       have hd_dvd : d ∣ n := (Nat.mem_divisors.mp hd).1
       have hd_pos : 1 ≤ d := Nat.pos_of_dvd_of_pos hd_dvd (by omega)
-      exact MarcusDD09.dvd_sub_one_of_prime_dvd hd_pos fun q hq hqd =>
-        MarcusDD09.prime_dvd_sub_one hm_pos hm_card hm_min hmeq q hq (dvd_trans hqd hd_dvd)
+      exact dvd_sub_one_of_prime_dvd hd_pos fun q hq hqd =>
+        prime_dvd_sub_one hm_pos hm_card hm_min hmeq q hq (dvd_trans hqd hd_dvd)
     exact Nat.le_of_dvd (by omega) he_dvd_g
   exact ⟨m, hm_pos, hm_card, hm_min, hg_pos, hpow_g, hmax⟩
